@@ -1,0 +1,1 @@
+{"description":"WesTube — SnapTube-style video/audio downloader server (yt-dlp backed, zero dependencies)","engines":{"node":">=18"},"license":"UNLICENSED","main":"server.js","name":"westube-server","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}

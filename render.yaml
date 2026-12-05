@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: westube
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
