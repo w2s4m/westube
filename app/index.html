@@ -6,27 +6,47 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0f0e0d">
+<meta name="theme-color" id="metaTheme" content="#0f0e0d">
 <meta name="application-name" content="WesTube — WESAM TECH">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230f0e0d'/%3E%3Cpath d='M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z' fill='%2333b3b0'/%3E%3C/svg%3E">
 <title>WesTube — تحميل الفيديو والصوت | WESAM TECH</title>
+<script>
+/* تطبيق اللغة/المظهر المحفوظة قبل الرسم لتجنّب الوميض */
+(function(){ try {
+  if (localStorage.getItem('westube_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  if (localStorage.getItem('westube_lang') === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
+} catch(e){} })();
+</script>
 <style>
 :root{
-  /* WESAMTECH Command Deck */
+  /* WESAMTECH Command Deck — الوضع الداكن (الافتراضي) */
   --font-display:Bahnschrift,"Segoe UI Variable Display","Arial Narrow","Roboto Condensed",Tahoma,system-ui,sans-serif;
   --font-body:"Segoe UI Variable Text","Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,Roboto,Arial,sans-serif;
   --font-mono:"Cascadia Mono","SF Mono",ui-monospace,"JetBrains Mono",Consolas,Menlo,monospace;
   --bg:#0f0e0d; --bg2:#0b0a09; --card:#171614; --card2:#1f1d1b; --line:#34302d;
   --txt:#ece7df; --mut:#aba59b; --dim:#78716a;
   --teal:#33b3b0; --teal-hi:#6dd5cf; --amber:#e2b15f; --green:#5cc98a; --red:#e8584a;
+  --glow:#1f1d1b; --topbar-bg:hsla(30,8%,6.5%,.92); --corner:#4e4a46;
+  --row-line:rgba(52,48,45,.55); --hover-bg:rgba(255,255,255,.05); --active-fg:#fff;
+  --err-bg:#2a1210; --err-line:#5b2a21; --err-txt:#fecdd3; --toast-bg:#14201f;
+  --pill-teal:#6dd5cf; --pill-amber:#e2b15f; --amber-txt:#e2b15f;
   --radius:4px; --chamfer:10px;
   --chamfer-clip:polygon(0 0,calc(100% - var(--chamfer)) 0,100% var(--chamfer),100% 100%,var(--chamfer) 100%,0 calc(100% - var(--chamfer)));
+}
+:root[data-theme="light"]{
+  /* الوضع الفاتح — أسطح دافئة فاتحة مع نفس لمسات التيفاني/الذهبي */
+  --bg:#f3eee6; --bg2:#eae2d3; --card:#f8f4ec; --card2:#fffdf8; --line:#d9cfbc;
+  --txt:#28221a; --mut:#6d6151; --dim:#a08f74;
+  --glow:#fff6e0; --topbar-bg:hsla(40,32%,95%,.92); --corner:#c9b995;
+  --row-line:rgba(120,104,76,.28); --hover-bg:rgba(60,45,20,.06); --active-fg:#083f3d;
+  --err-bg:#fbeae8; --err-line:#e0a49c; --err-txt:#7c241a; --toast-bg:#eef7f6;
+  --pill-teal:#14706d; --pill-amber:#8a5f0c; --amber-txt:#8a5f0c;
 }
 *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{
   font-family:var(--font-body);
-  background:radial-gradient(1200px 600px at 80% -10%, #1f1d1b 0%, var(--bg) 55%) fixed, var(--bg);
+  background:radial-gradient(1200px 600px at 80% -10%, var(--glow) 0%, var(--bg) 55%) fixed, var(--bg);
   color:var(--txt); min-height:100vh; font-size:15px; line-height:1.55;
   display:flex; flex-direction:column;
 }
@@ -39,7 +59,7 @@ input{font-family:inherit}
 /* ---------- header ---------- */
 header.topbar{
   position:sticky; top:0; z-index:30; backdrop-filter:blur(10px);
-  background:hsla(30,8%,6.5%,.92); border-bottom:1px solid var(--line);
+  background:var(--topbar-bg); border-bottom:1px solid var(--line);
 }
 .topbar-in{max-width:1060px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:12px; width:100%}
 .logo{width:46px; height:46px; background:var(--bg2); border:1px solid var(--amber); display:flex; align-items:center; justify-content:center; flex:0 0 auto; clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
@@ -47,8 +67,9 @@ header.topbar{
 .brand h1{font-family:var(--font-display); font-size:23px; font-weight:700; letter-spacing:2.5px; line-height:1.1}
 .brand .wesam{color:var(--teal)}
 .brand .tube{color:var(--amber)}
+:root[data-theme="light"] .brand .tube{color:#b57f16}
 .brand .sub{font-family:var(--font-mono); font-size:9.5px; letter-spacing:3px; color:var(--dim); text-transform:uppercase; margin-top:2px}
-.ver-chip{margin-inline-start:auto; font-family:var(--font-mono); font-size:11px; letter-spacing:1.5px; color:var(--amber); border:1px solid var(--line); padding:4px 10px; background:var(--card); flex:0 0 auto}
+.ver-chip{margin-inline-start:auto; font-family:var(--font-mono); font-size:11px; letter-spacing:1.5px; color:var(--amber-txt); border:1px solid var(--line); padding:4px 10px; background:var(--card); flex:0 0 auto}
 
 /* ---------- tabs ---------- */
 nav.tabbar{max-width:1060px; margin:0 auto; width:100%; padding:10px 14px 0; display:flex; gap:4px; flex-wrap:wrap}
@@ -57,8 +78,8 @@ nav.tabbar button{
   padding:9px 14px; font-size:14.5px; font-weight:700; position:relative; border-radius:2px;
 }
 nav.tabbar button svg{width:19px; height:19px}
-nav.tabbar button:hover{background:rgba(255,255,255,.05); color:var(--txt)}
-nav.tabbar button.active{color:#fff; background:rgba(51,179,176,.12)}
+nav.tabbar button:hover{background:var(--hover-bg); color:var(--txt)}
+nav.tabbar button.active{color:var(--active-fg); background:rgba(51,179,176,.12)}
 nav.tabbar button.active::after{content:""; position:absolute; inset-inline-start:10px; inset-inline-end:10px; bottom:2px; height:3px; background:var(--teal); box-shadow:0 0 10px rgba(51,179,176,.3)}
 
 main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1}
@@ -67,8 +88,8 @@ main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1
 /* ---------- cards & controls ---------- */
 .card{background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); padding:16px; position:relative; clip-path:var(--chamfer-clip)}
 .card::before,.card::after{content:""; position:absolute; width:12px; height:12px; pointer-events:none}
-.card::before{border-left:2px solid #4e4a46; border-top:2px solid #4e4a46; left:-1px; top:-1px}
-.card::after{border-bottom:2px solid #4e4a46; border-right:2px solid #4e4a46; bottom:-1px; right:-1px}
+.card::before{border-left:2px solid var(--corner); border-top:2px solid var(--corner); left:-1px; top:-1px}
+.card::after{border-bottom:2px solid var(--corner); border-right:2px solid var(--corner); bottom:-1px; right:-1px}
 .card h3{font-size:13px; color:var(--mut); font-weight:700; margin:16px 0 8px; display:flex; align-items:center; gap:7px; letter-spacing:.4px}
 .card h3:first-child{margin-top:0}
 .card h3 svg{width:16px; height:16px; color:var(--teal)}
@@ -93,7 +114,7 @@ main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1
 .link-row{display:flex; gap:8px; flex-wrap:wrap}
 .link-row .field{flex:1; min-width:200px}
 .link-row .btn{align-self:flex-end; height:45px}
-.err-box{background:#2a1210; border:1px solid #5b2a21; color:#fecdd3; border-radius:3px; padding:10px 12px; font-size:13.5px; margin-top:12px; white-space:pre-wrap; word-break:break-word}
+.err-box{background:var(--err-bg); border:1px solid var(--err-line); color:var(--err-txt); border-radius:3px; padding:10px 12px; font-size:13.5px; margin-top:12px; white-space:pre-wrap; word-break:break-word}
 .hint{font-size:12.5px; color:var(--dim); margin-top:10px}
 .spin{width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; display:inline-block; animation:sp .7s linear infinite; vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -104,12 +125,15 @@ main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1
 .result-meta{flex:1; min-width:220px}
 .result-meta .title{font-size:17px; font-weight:800; line-height:1.45}
 .chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px}
-.pill{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; border-radius:2px; padding:2.5px 10px; background:rgba(51,179,176,.12); color:var(--teal-hi); border:1px solid rgba(51,179,176,.4)}
-.pill.gold{background:rgba(226,177,95,.12); color:var(--amber); border-color:rgba(226,177,95,.4)}
-.fmt-row{display:flex; align-items:center; gap:10px; padding:9px 4px; border-bottom:1px solid rgba(52,48,45,.55)}
+.pill{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; border-radius:2px; padding:2.5px 10px; background:rgba(51,179,176,.12); color:var(--pill-teal); border:1px solid rgba(51,179,176,.4)}
+.pill.gold{background:rgba(226,177,95,.12); color:var(--pill-amber); border-color:rgba(226,177,95,.4)}
+.count-chip{font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:var(--amber-txt); border:1px solid var(--line); background:var(--bg2); border-radius:20px; padding:1px 9px; letter-spacing:.5px}
+.fmt-row{display:flex; align-items:center; gap:10px; padding:9px 4px; border-bottom:1px solid var(--row-line)}
 .fmt-row:last-child{border-bottom:none}
 .fmt-row .q{font-weight:800; font-family:var(--font-display); letter-spacing:.3px; min-width:74px}
 .fmt-row .meta{flex:1; color:var(--mut); font-size:13px; min-width:0}
+.badge-best{flex:0 0 auto; font-size:11px; font-weight:800; color:#170f01; background:linear-gradient(135deg, var(--amber), #c99b3f); border-radius:2px; padding:2.5px 8px; letter-spacing:.2px; white-space:nowrap}
+.fmt-sub{font-size:12.5px; font-weight:700; color:var(--mut); letter-spacing:.3px; margin:12px 0 2px; padding-top:10px; border-top:1px dashed var(--row-line)}
 
 /* browser tab */
 .tiles{display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-bottom:12px}
@@ -125,7 +149,7 @@ main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1
 .frame-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
 
 /* downloads tab */
-.dl-item{display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px solid rgba(52,48,45,.55)}
+.dl-item{display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px solid var(--row-line)}
 .dl-item:last-child{border-bottom:none}
 .dl-item .ic{width:40px; height:40px; border-radius:3px; background:var(--bg2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; flex:0 0 auto; color:var(--teal)}
 .dl-item .ic svg{width:20px; height:20px}
@@ -134,17 +158,25 @@ main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1
 .dl-item .info .dt{font-size:12.5px; color:var(--mut)}
 .empty{color:var(--dim); text-align:center; padding:26px 10px; font-size:14px}
 
+/* settings tab */
+.seg{display:flex; gap:6px; flex-wrap:wrap}
+.seg-btn.active{background:linear-gradient(135deg, var(--teal), #1f8986); border-color:transparent; color:#031211}
+.ver-line{font-size:15px; font-weight:700}
+.ver-line .ltr{color:var(--amber-txt); font-weight:700}
+.upd-result{margin-top:10px; font-size:14px; font-weight:700; min-height:20px}
+.upd-result:empty{margin-top:0; min-height:0}
+
 /* footer + toast */
 .deck-footer{
   max-width:1060px; width:100%; margin:0 auto; padding:14px 16px 20px; border-top:1px solid var(--line);
   display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:var(--mut); font-size:12.5px;
 }
 .deck-footer .footer-sep{color:var(--dim)}
-.deck-footer .footer-version{color:var(--amber); font-family:var(--font-mono)}
+.deck-footer .footer-version{color:var(--amber-txt); font-family:var(--font-mono)}
 .deck-footer .footer-luci{margin-inline-start:auto; font-family:var(--font-mono); font-size:11px; letter-spacing:1.5px; color:var(--dim)}
 #toasts{position:fixed; bottom:20px; right:0; left:0; z-index:70; display:flex; flex-direction:column; align-items:center; gap:8px; pointer-events:none; padding:0 14px}
-.toast{background:#14201f; border:1px solid var(--teal); color:var(--txt); border-radius:3px; padding:10px 16px; font-size:14px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.5); max-width:520px; text-align:center}
-.toast.err{border-color:var(--red); background:#2a1210}
+.toast{background:var(--toast-bg); border:1px solid var(--teal); color:var(--txt); border-radius:3px; padding:10px 16px; font-size:14px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.5); max-width:520px; text-align:center}
+.toast.err{border-color:var(--red); background:var(--err-bg); color:var(--err-txt)}
 @media (prefers-reduced-motion: reduce){
   *,::before,::after{animation-duration:.01ms !important; transition-duration:.01ms !important}
 }
@@ -161,42 +193,46 @@ main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1
       <h1><span class="wesam">WESAM</span><span class="tube">TUBE</span></h1>
       <div class="sub">Video &amp; Audio Downloader</div>
     </div>
-    <div class="ver-chip">V1.0.0</div>
+    <div class="ver-chip" id="verChip">V1.1.0</div>
   </div>
 </header>
 
 <nav class="tabbar" role="tablist">
   <button id="tabBtn-download" class="active" onclick="showTab('download')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-    تحميل
+    <span data-i18n="tab_download">تحميل</span>
   </button>
   <button id="tabBtn-browser" onclick="showTab('browser')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>
-    المتصفح
+    <span data-i18n="tab_browser">المتصفح</span>
   </button>
   <button id="tabBtn-downloads" onclick="showTab('downloads')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
-    تنزيلاتي
+    <span data-i18n="tab_downloads">تنزيلاتي</span>
+  </button>
+  <button id="tabBtn-settings" onclick="showTab('settings')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+    <span data-i18n="tab_settings">الإعدادات</span>
   </button>
 </nav>
 
 <main>
   <!-- ======================= تبويب التحميل ======================= -->
   <section id="view-download">
-    <div class="view-title">تحميل فيديو أو صوت</div>
+    <div class="view-title" data-i18n="view_download_title">تحميل فيديو أو صوت</div>
     <div class="card">
       <div class="link-row">
         <div class="field">
-          <label for="linkInput">رابط الفيديو أو الصوت (يوتيوب، تيك توك، فيسبوك، إنستغرام، …)</label>
+          <label for="linkInput" data-i18n="link_label">رابط الفيديو أو الصوت (يوتيوب، تيك توك، فيسبوك، إنستغرام، …)</label>
           <input id="linkInput" class="ltr" type="url" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=...">
         </div>
         <button class="btn" id="pasteBtn" onclick="pasteLink()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-          لصق
+          <span data-i18n="paste">لصق</span>
         </button>
         <button class="btn primary" id="fetchBtn" onclick="fetchInfo()">جلب</button>
       </div>
-      <div class="hint">الصق الرابط وسيتم جلب الصيغ المتاحة تلقائيًا. تُحفظ الملفات في مجلد التنزيلات على جهازك.</div>
+      <div class="hint" data-i18n="link_hint">الصق الرابط وسيتم جلب الصيغ المتاحة تلقائيًا. تُحفظ الملفات في مجلد التنزيلات على جهازك.</div>
       <div id="infoErr" class="err-box hidden"></div>
     </div>
 
@@ -214,12 +250,14 @@ main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1
       </div>
       <h3>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg>
-        فيديو
+        <span data-i18n="sec_video">فيديو</span>
+        <span class="count-chip" id="cntVideo">0</span>
       </h3>
       <div id="videoFormats"></div>
       <h3>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        صوت
+        <span data-i18n="sec_audio">صوت</span>
+        <span class="count-chip" id="cntAudio">0</span>
       </h3>
       <div id="audioFormats"></div>
     </div>
@@ -227,22 +265,22 @@ main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1
 
   <!-- ======================= تبويب المتصفح ======================= -->
   <section id="view-browser" class="hidden">
-    <div class="view-title">المتصفح</div>
+    <div class="view-title" data-i18n="view_browser_title">المتصفح</div>
     <div class="tiles" id="siteTiles"></div>
     <div class="card">
       <div class="link-row">
         <div class="field">
-          <label for="addrInput">العنوان</label>
+          <label for="addrInput" data-i18n="addr_label">العنوان</label>
           <input id="addrInput" class="ltr" type="url" inputmode="url" autocomplete="off" placeholder="https://...">
         </div>
-        <button class="btn primary" onclick="goAddress()">انتقل</button>
+        <button class="btn primary" onclick="goAddress()" data-i18n="go">انتقل</button>
       </div>
       <div class="frame-wrap"><iframe id="browserFrame" title="المتصفح" referrerpolicy="no-referrer"></iframe></div>
-      <div class="hint">بعض المواقع (مثل يوتيوب وفيسبوك) تمنع العرض داخل إطار. إذا ظهرت صفحة فارغة، افتح الفيديو في متصفحك، انسخ رابطه، والصقه في تبويب «تحميل».</div>
+      <div class="hint" data-i18n="frame_hint">بعض المواقع (مثل يوتيوب وفيسبوك) تمنع العرض داخل إطار. إذا ظهرت صفحة فارغة، افتح الفيديو في متصفحك، انسخ رابطه، والصقه في تبويب «تحميل».</div>
       <div class="frame-actions">
         <button class="btn gold" onclick="downloadCurrent()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-          تحميل الرابط الحالي
+          <span data-i18n="dl_current">تحميل الرابط الحالي</span>
         </button>
       </div>
     </div>
@@ -250,32 +288,79 @@ main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1
 
   <!-- ======================= تبويب تنزيلاتي ======================= -->
   <section id="view-downloads" class="hidden">
-    <div class="view-title">تنزيلاتي</div>
+    <div class="view-title" data-i18n="view_downloads_title">تنزيلاتي</div>
     <div class="card">
       <div id="dlList"></div>
       <div class="actions" style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap">
-        <button class="btn sm" onclick="clearDownloads()">مسح السجل</button>
+        <button class="btn sm" onclick="clearDownloads()" data-i18n="clear_history">مسح السجل</button>
       </div>
     </div>
+  </section>
+
+  <!-- ======================= تبويب الإعدادات ======================= -->
+  <section id="view-settings" class="hidden">
+    <div class="view-title" data-i18n="view_settings_title">الإعدادات</div>
+
+    <div class="card">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>
+        <span data-i18n="set_language">اللغة</span>
+      </h3>
+      <div class="seg" role="group">
+        <button class="btn sm seg-btn" id="langArBtn" onclick="setLang('ar')">العربية</button>
+        <button class="btn sm seg-btn" id="langEnBtn" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+
     <div class="card" style="margin-top:14px">
       <h3>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-        الإعدادات
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span data-i18n="set_appearance">المظهر</span>
+      </h3>
+      <div class="seg" role="group">
+        <button class="btn sm seg-btn" id="themeDarkBtn" onclick="setTheme('dark')" data-i18n="theme_dark">داكن</button>
+        <button class="btn sm seg-btn" id="themeLightBtn" onclick="setTheme('light')" data-i18n="theme_light">فاتح</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
+        <span data-i18n="set_server">الخادم</span>
       </h3>
       <div class="field">
-        <label for="serverInput">عنوان خادم WesTube (اتركه فارغًا لاستخدام نفس الخادم)</label>
+        <label for="serverInput" data-i18n="server_label">عنوان خادم WesTube (اتركه فارغًا لاستخدام نفس الخادم)</label>
         <input id="serverInput" class="ltr" type="url" inputmode="url" autocomplete="off" placeholder="http://192.168.1.10:8078">
       </div>
       <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap">
-        <button class="btn sm primary" onclick="saveServer()">حفظ</button>
+        <button class="btn sm primary" onclick="saveServer()" data-i18n="save">حفظ</button>
       </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+        <span data-i18n="set_version">الإصدار</span>
+      </h3>
+      <div class="ver-line"><span data-i18n="version_label">إصدار التطبيق</span>: <span class="ltr" id="appVerVal">1.1.0</span></div>
+      <div class="small" style="margin-top:6px">Wesamtech Command Deck | <span id="footVerVal">V1.1.0</span> | Original. Powerful. Different.</div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span data-i18n="set_updates">التحديثات</span>
+      </h3>
+      <button class="btn sm primary" id="updBtn" onclick="checkUpdates()" data-i18n="check_updates">التحقق من التحديثات</button>
+      <div class="upd-result" id="updResult"></div>
+      <button class="btn sm gold hidden" id="updGetBtn" style="margin-top:10px" onclick="openRelease()" data-i18n="get_update">تنزيل الإصدار الجديد</button>
     </div>
   </section>
 </main>
 
 <footer class="deck-footer">
   <span>Wesamtech Command Deck</span><span class="footer-sep">|</span>
-  <span class="footer-version">V1.0.0</span><span class="footer-sep">|</span>
+  <span class="footer-version" id="footVer">V1.1.0</span><span class="footer-sep">|</span>
   <span>Original. Powerful. Different.</span>
   <span class="footer-luci">WESTUBE</span>
 </footer>
@@ -283,13 +368,165 @@ main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1
 <div id="toasts"></div>
 
 <script>
-var APP_VERSION = '1.0.0';
+var APP_VERSION = '1.1.0';
+var RELEASES_URL = 'https://github.com/w2s4m/westube/releases/latest';
+var VERSION_JSON_URL = 'https://raw.githubusercontent.com/w2s4m/westube/main/version.json';
 var currentInfo = null;      // آخر نتيجة /api/info
 var currentUrl = '';         // رابط آخر نتيجة
 var browserCurrentUrl = '';  // آخر رابط فُتح في المتصفح الداخلي
+var currentLang = 'ar';
+var currentTheme = 'dark';
 
 function $(id){ return document.getElementById(id); }
 
+/* ---------------- الترجمة ---------------- */
+var I18N = {
+  ar: {
+    doc_title: 'WesTube — تحميل الفيديو والصوت | WESAM TECH',
+    tab_download: 'تحميل', tab_browser: 'المتصفح', tab_downloads: 'تنزيلاتي', tab_settings: 'الإعدادات',
+    view_download_title: 'تحميل فيديو أو صوت',
+    link_label: 'رابط الفيديو أو الصوت (يوتيوب، تيك توك، فيسبوك، إنستغرام، …)',
+    paste: 'لصق', fetch: 'جلب', fetching: 'جارٍ الجلب…',
+    link_hint: 'الصق الرابط وسيتم جلب الصيغ المتاحة تلقائيًا. تُحفظ الملفات في مجلد التنزيلات على جهازك.',
+    thumb_alt: 'الصورة المصغّرة',
+    sec_video: 'فيديو', sec_audio: 'صوت',
+    sub_videoonly: 'فيديو فقط — يُدمج مع الصوت تلقائيًا',
+    badge_best: 'الأعلى جودة',
+    download_btn: 'تحميل',
+    size_unknown: 'حجم غير معروف',
+    no_video: 'لا توجد صيغ فيديو', no_audio: 'لا توجد صيغ صوت',
+    err_fetch_prefix: 'تعذّر جلب معلومات الرابط: ',
+    toast_not_url: 'النص الملصوق ليس رابطًا',
+    toast_clip_empty: 'الحافظة فارغة — الصق الرابط يدويًا',
+    toast_clip_fail: 'تعذّر قراءة الحافظة — الصق الرابط يدويًا',
+    toast_clip_manual: 'الصق الرابط يدويًا في الحقل',
+    toast_bad_url: 'أدخل رابطًا صحيحًا يبدأ بـ http',
+    toast_dl_started: 'بدأ التنزيل — سيُحفظ في مجلد التنزيلات',
+    view_browser_title: 'المتصفح',
+    addr_label: 'العنوان', go: 'انتقل',
+    frame_hint: 'بعض المواقع (مثل يوتيوب وفيسبوك) تمنع العرض داخل إطار. إذا ظهرت صفحة فارغة، افتح الفيديو في متصفحك، انسخ رابطه، والصقه في تبويب «تحميل».',
+    dl_current: 'تحميل الرابط الحالي',
+    toast_open_first: 'افتح موقعًا أو فيديو أولًا',
+    view_downloads_title: 'تنزيلاتي',
+    clear_history: 'مسح السجل',
+    dl_empty: 'لا توجد تنزيلات بعد في هذه الجلسة',
+    dl_status: 'يُنزَّل إلى مجلد التنزيلات',
+    toast_cleared: 'تم مسح السجل',
+    view_settings_title: 'الإعدادات',
+    set_language: 'اللغة',
+    set_appearance: 'المظهر', theme_dark: 'داكن', theme_light: 'فاتح',
+    set_server: 'الخادم',
+    server_label: 'عنوان خادم WesTube (اتركه فارغًا لاستخدام نفس الخادم)',
+    save: 'حفظ',
+    toast_server_saved: 'تم حفظ عنوان الخادم',
+    set_version: 'الإصدار', version_label: 'إصدار التطبيق',
+    set_updates: 'التحديثات',
+    check_updates: 'التحقق من التحديثات', checking: 'جارٍ التحقق…',
+    up_to_date: 'أنت على أحدث إصدار',
+    update_available: 'يوجد إصدار جديد',
+    get_update: 'تنزيل الإصدار الجديد',
+    update_check_failed: 'تعذّر التحقق من التحديثات — تحقق من الاتصال وحاول مجددًا'
+  },
+  en: {
+    doc_title: 'WesTube — Video & Audio Downloader | WESAM TECH',
+    tab_download: 'Download', tab_browser: 'Browser', tab_downloads: 'My Downloads', tab_settings: 'Settings',
+    view_download_title: 'Download Video or Audio',
+    link_label: 'Video or audio link (YouTube, TikTok, Facebook, Instagram, …)',
+    paste: 'Paste', fetch: 'Fetch', fetching: 'Fetching…',
+    link_hint: 'Paste a link and the available formats are fetched automatically. Files are saved to your device\'s Downloads folder.',
+    thumb_alt: 'Thumbnail',
+    sec_video: 'Video', sec_audio: 'Audio',
+    sub_videoonly: 'Video only — audio is merged automatically',
+    badge_best: 'Best quality',
+    download_btn: 'Download',
+    size_unknown: 'Unknown size',
+    no_video: 'No video formats', no_audio: 'No audio formats',
+    err_fetch_prefix: 'Could not fetch link info: ',
+    toast_not_url: 'The pasted text is not a link',
+    toast_clip_empty: 'Clipboard is empty — paste the link manually',
+    toast_clip_fail: 'Could not read the clipboard — paste the link manually',
+    toast_clip_manual: 'Paste the link into the field manually',
+    toast_bad_url: 'Enter a valid link starting with http',
+    toast_dl_started: 'Download started — it will be saved to the Downloads folder',
+    view_browser_title: 'Browser',
+    addr_label: 'Address', go: 'Go',
+    frame_hint: 'Some sites (like YouTube and Facebook) block framing. If the page stays blank, open the video in your browser, copy its link, and paste it in the "Download" tab.',
+    dl_current: 'Download current link',
+    toast_open_first: 'Open a site or video first',
+    view_downloads_title: 'My Downloads',
+    clear_history: 'Clear history',
+    dl_empty: 'No downloads yet in this session',
+    dl_status: 'Saving to the Downloads folder',
+    toast_cleared: 'History cleared',
+    view_settings_title: 'Settings',
+    set_language: 'Language',
+    set_appearance: 'Appearance', theme_dark: 'Dark', theme_light: 'Light',
+    set_server: 'Server',
+    server_label: 'WesTube server address (leave empty to use the same server)',
+    save: 'Save',
+    toast_server_saved: 'Server address saved',
+    set_version: 'Version', version_label: 'App version',
+    set_updates: 'Updates',
+    check_updates: 'Check for updates', checking: 'Checking…',
+    up_to_date: 'You are on the latest version',
+    update_available: 'A new version is available:',
+    get_update: 'Get the new version',
+    update_check_failed: 'Could not check for updates — check your connection and try again'
+  }
+};
+function t(key){
+  var d = I18N[currentLang] || I18N.ar;
+  return (key in d) ? d[key] : (I18N.ar[key] || key);
+}
+
+/* تسميات الصيغ القادمة من الخادم بالعربية — تُترجم محليًا عند الحاجة */
+function displayLabel(fmt){
+  var l = fmt.label || '';
+  if (currentLang === 'en') {
+    l = l.replace(/^صوت\s+/, 'Audio ');
+    if (l === 'فيديو') l = 'Video';
+  }
+  return l;
+}
+
+/* ---------------- اللغة والمظهر ---------------- */
+function applyLang(lang){
+  currentLang = (lang === 'en') ? 'en' : 'ar';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = (currentLang === 'en') ? 'ltr' : 'rtl';
+  document.title = t('doc_title');
+  var els = document.querySelectorAll('[data-i18n]');
+  for (var i = 0; i < els.length; i++) {
+    var k = els[i].getAttribute('data-i18n');
+    if (k && I18N.ar[k] !== undefined) els[i].textContent = t(k);
+  }
+  $('resThumb').alt = t('thumb_alt');
+  $('browserFrame').title = t('tab_browser');
+  if (!$('fetchBtn').disabled) $('fetchBtn').textContent = t('fetch');
+  $('langArBtn').classList.toggle('active', currentLang === 'ar');
+  $('langEnBtn').classList.toggle('active', currentLang === 'en');
+  if (currentInfo) renderInfo(currentInfo);
+  if (!$('view-downloads').classList.contains('hidden')) renderDownloads();
+}
+function setLang(lang){
+  try { localStorage.setItem('westube_lang', lang); } catch(e){}
+  applyLang(lang);
+}
+function applyTheme(theme){
+  currentTheme = (theme === 'light') ? 'light' : 'dark';
+  if (currentTheme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  else document.documentElement.removeAttribute('data-theme');
+  var meta = $('metaTheme');
+  if (meta) meta.setAttribute('content', currentTheme === 'light' ? '#f3eee6' : '#0f0e0d');
+  $('themeDarkBtn').classList.toggle('active', currentTheme === 'dark');
+  $('themeLightBtn').classList.toggle('active', currentTheme === 'light');
+}
+function setTheme(theme){
+  try { localStorage.setItem('westube_theme', theme); } catch(e){}
+  applyTheme(theme);
+}
+
+/* ---------------- الخادم ---------------- */
 function serverBase(){
   var v = '';
   try { v = localStorage.getItem('westube_server') || ''; } catch(e){}
@@ -298,11 +535,11 @@ function serverBase(){
 function apiUrl(path){ return serverBase() + path; }
 
 function toast(msg, isErr){
-  var t = document.createElement('div');
-  t.className = 'toast' + (isErr ? ' err' : '');
-  t.textContent = msg;
-  $('toasts').appendChild(t);
-  setTimeout(function(){ t.remove(); }, 3400);
+  var tEl = document.createElement('div');
+  tEl.className = 'toast' + (isErr ? ' err' : '');
+  tEl.textContent = msg;
+  $('toasts').appendChild(tEl);
+  setTimeout(function(){ tEl.remove(); }, 3400);
 }
 
 function fmtDur(sec){
@@ -313,23 +550,23 @@ function fmtDur(sec){
   return h > 0 ? h + ':' + p(m) + ':' + p(s) : m + ':' + p(s);
 }
 function fmtSize(bytes){
-  if (bytes == null) return 'حجم غير معروف';
+  if (bytes == null) return t('size_unknown');
   if (bytes < 1024) return bytes + ' B';
   if (bytes < 1048576) return (bytes / 1024).toFixed(0) + ' KB';
   if (bytes < 1073741824) return (bytes / 1048576).toFixed(1) + ' MB';
   return (bytes / 1073741824).toFixed(2) + ' GB';
 }
 
-/* ---------------- tabs ---------------- */
+/* ---------------- التبويبات ---------------- */
 function showTab(name){
-  ['download', 'browser', 'downloads'].forEach(function(t){
-    $('view-' + t).classList.toggle('hidden', t !== name);
-    $('tabBtn-' + t).classList.toggle('active', t === name);
+  ['download', 'browser', 'downloads', 'settings'].forEach(function(tb){
+    $('view-' + tb).classList.toggle('hidden', tb !== name);
+    $('tabBtn-' + tb).classList.toggle('active', tb === name);
   });
   if (name === 'downloads') renderDownloads();
 }
 
-/* ---------------- download tab ---------------- */
+/* ---------------- تبويب التحميل ---------------- */
 function looksLikeUrl(s){
   return /^https?:\/\/\S+$/i.test((s || '').trim());
 }
@@ -340,16 +577,16 @@ function pasteLink(){
       if (text) {
         $('linkInput').value = text.trim();
         if (looksLikeUrl(text)) fetchInfo();
-        else toast('النص الملصوق ليس رابطًا');
+        else toast(t('toast_not_url'));
       } else {
-        toast('الحافظة فارغة — الصق الرابط يدويًا');
+        toast(t('toast_clip_empty'));
       }
     }).catch(function(){
-      toast('تعذّر قراءة الحافظة — الصق الرابط يدويًا');
+      toast(t('toast_clip_fail'));
       $('linkInput').focus();
     });
   } else {
-    toast('الصق الرابط يدويًا في الحقل');
+    toast(t('toast_clip_manual'));
     $('linkInput').focus();
   }
 }
@@ -365,10 +602,10 @@ $('linkInput').addEventListener('keydown', function(e){
 
 function fetchInfo(){
   var url = $('linkInput').value.trim();
-  if (!looksLikeUrl(url)) { toast('أدخل رابطًا صحيحًا يبدأ بـ http', true); return; }
+  if (!looksLikeUrl(url)) { toast(t('toast_bad_url'), true); return; }
   var btn = $('fetchBtn');
   btn.disabled = true;
-  btn.innerHTML = '<span class="spin"></span> جارٍ الجلب…';
+  btn.innerHTML = '<span class="spin"></span> ' + t('fetching');
   $('infoErr').classList.add('hidden');
   fetch(apiUrl('/api/info?url=' + encodeURIComponent(url)))
     .then(function(r){
@@ -384,30 +621,38 @@ function fetchInfo(){
     })
     .catch(function(e){
       var box = $('infoErr');
-      box.textContent = 'تعذّر جلب معلومات الرابط: ' + e.message;
+      box.textContent = t('err_fetch_prefix') + e.message;
       box.classList.remove('hidden');
     })
     .finally(function(){
       btn.disabled = false;
-      btn.textContent = 'جلب';
+      btn.textContent = t('fetch');
     });
 }
 
-function makeFmtRow(fmt, labelOverride){
+function makeFmtRow(fmt, opts){
+  opts = opts || {};
+  var label = opts.label || displayLabel(fmt);
   var row = document.createElement('div');
   row.className = 'fmt-row';
   var q = document.createElement('div');
   q.className = 'q';
-  q.textContent = labelOverride || fmt.label;
+  q.textContent = label;
+  row.appendChild(q);
+  if (opts.badge) {
+    var b = document.createElement('span');
+    b.className = 'badge-best';
+    b.textContent = t('badge_best');
+    row.appendChild(b);
+  }
   var meta = document.createElement('div');
   meta.className = 'meta';
   meta.textContent = (fmt.ext ? fmt.ext.toUpperCase() + ' • ' : '') + fmtSize(fmt.filesize);
+  row.appendChild(meta);
   var btn = document.createElement('button');
   btn.className = 'btn sm primary';
-  btn.textContent = 'تحميل';
-  btn.onclick = function(){ startDownload(fmt.id, labelOverride || fmt.label); };
-  row.appendChild(q);
-  row.appendChild(meta);
+  btn.textContent = t('download_btn');
+  btn.onclick = function(){ startDownload(fmt.id, label); };
   row.appendChild(btn);
   return row;
 }
@@ -415,27 +660,57 @@ function makeFmtRow(fmt, labelOverride){
 function renderInfo(info){
   $('resThumb').src = info.thumbnail || '';
   $('resThumb').style.display = info.thumbnail ? '' : 'none';
+  $('resThumb').alt = t('thumb_alt');
   $('resTitle').textContent = info.title || '';
   $('resPlatform').textContent = info.platform || '';
   $('resDuration').textContent = fmtDur(info.duration);
   $('resUploader').textContent = info.uploader || '';
   $('resUploader').style.display = info.uploader ? '' : 'none';
 
-  var vBox = $('videoFormats');
-  var aBox = $('audioFormats');
-  vBox.innerHTML = '';
-  aBox.innerHTML = '';
-  var vCount = 0, aCount = 0;
-  (info.formats || []).forEach(function(f){
-    if (f.kind === 'av' || f.kind === 'video') { vBox.appendChild(makeFmtRow(f)); vCount++; }
-    else if (f.kind === 'audio') { aBox.appendChild(makeFmtRow(f)); aCount++; }
+  var fmts = info.formats || [];
+  var av = [], vo = [], au = [];
+  fmts.forEach(function(f){
+    if (f.kind === 'av') av.push(f);
+    else if (f.kind === 'video') vo.push(f);
+    else if (f.kind === 'audio') au.push(f);
   });
-  // صف MP3 دائمًا في مجموعة الصوت
+
+  /* قسم الفيديو: المدمجة أولًا (بترتيب الخادم)، ثم «فيديو فقط» تحت عنوان فرعي */
+  var vBox = $('videoFormats');
+  vBox.innerHTML = '';
+  var firstV = true;
+  av.forEach(function(f){
+    vBox.appendChild(makeFmtRow(f, { badge: firstV }));
+    firstV = false;
+  });
+  if (vo.length) {
+    var sub = document.createElement('div');
+    sub.className = 'fmt-sub';
+    sub.textContent = t('sub_videoonly');
+    vBox.appendChild(sub);
+    vo.forEach(function(f){
+      vBox.appendChild(makeFmtRow(f, { badge: firstV }));
+      firstV = false;
+    });
+  }
+  if (!av.length && !vo.length) {
+    var ev = document.createElement('div');
+    ev.className = 'empty';
+    ev.textContent = t('no_video');
+    vBox.appendChild(ev);
+  }
+  $('cntVideo').textContent = String(av.length + vo.length);
+
+  /* قسم الصوت: صف MP3 مثبّت أولًا، ثم صيغ الصوت بترتيب الخادم */
+  var aBox = $('audioFormats');
+  aBox.innerHTML = '';
   var mp3 = { id: 'mp3', kind: 'audio', label: 'MP3', ext: 'mp3', filesize: null };
-  aBox.insertBefore(makeFmtRow(mp3, 'MP3'), aBox.firstChild);
-  aCount++;
-  if (!vCount) vBox.innerHTML = '<div class="empty">لا توجد صيغ فيديو</div>';
-  if (!aCount) aBox.innerHTML = '<div class="empty">لا توجد صيغ صوت</div>';
+  aBox.appendChild(makeFmtRow(mp3, { badge: true, label: 'MP3' }));
+  au.forEach(function(f){
+    aBox.appendChild(makeFmtRow(f, {}));
+  });
+  $('cntAudio').textContent = String(au.length + 1);
+
   $('resultCard').classList.remove('hidden');
   $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -450,10 +725,10 @@ function startDownload(formatId, label){
   a.click();
   a.remove();
   recordDownload(currentInfo.title || currentUrl, label);
-  toast('بدأ التنزيل — سيُحفظ في مجلد التنزيلات');
+  toast(t('toast_dl_started'));
 }
 
-/* ---------------- downloads history ---------------- */
+/* ---------------- سجل التنزيلات ---------------- */
 function loadDownloads(){
   try { return JSON.parse(localStorage.getItem('westube_downloads') || '[]'); }
   catch(e){ return []; }
@@ -469,7 +744,10 @@ function renderDownloads(){
   box.innerHTML = '';
   var list = loadDownloads();
   if (!list.length) {
-    box.innerHTML = '<div class="empty">لا توجد تنزيلات بعد في هذه الجلسة</div>';
+    var emp = document.createElement('div');
+    emp.className = 'empty';
+    emp.textContent = t('dl_empty');
+    box.appendChild(emp);
     return;
   }
   list.forEach(function(item){
@@ -486,8 +764,8 @@ function renderDownloads(){
     var dt = document.createElement('div');
     dt.className = 'dt';
     var when = '';
-    try { when = new Date(item.time).toLocaleString('ar'); } catch(e){}
-    dt.textContent = (item.format || '') + ' • ' + when + ' • ' + (item.status || '');
+    try { when = new Date(item.time).toLocaleString(currentLang === 'en' ? 'en' : 'ar'); } catch(e){}
+    dt.textContent = (item.format || '') + ' • ' + when + ' • ' + t('dl_status');
     info.appendChild(nm);
     info.appendChild(dt);
     row.appendChild(ic);
@@ -498,7 +776,7 @@ function renderDownloads(){
 function clearDownloads(){
   try { localStorage.removeItem('westube_downloads'); } catch(e){}
   renderDownloads();
-  toast('تم مسح السجل');
+  toast(t('toast_cleared'));
 }
 function saveServer(){
   var v = $('serverInput').value.trim().replace(/\/+$/, '');
@@ -506,10 +784,54 @@ function saveServer(){
     if (v) localStorage.setItem('westube_server', v);
     else localStorage.removeItem('westube_server');
   } catch(e){}
-  toast('تم حفظ عنوان الخادم');
+  toast(t('toast_server_saved'));
 }
 
-/* ---------------- browser tab ---------------- */
+/* ---------------- التحديثات ---------------- */
+function cmpVer(a, b){
+  var pa = String(a).split('.'), pb = String(b).split('.');
+  var n = Math.max(pa.length, pb.length);
+  for (var i = 0; i < n; i++) {
+    var d = (parseInt(pa[i], 10) || 0) - (parseInt(pb[i], 10) || 0);
+    if (d !== 0) return d;
+  }
+  return 0;
+}
+function checkUpdates(){
+  var btn = $('updBtn');
+  var out = $('updResult');
+  btn.disabled = true;
+  btn.textContent = t('checking');
+  out.textContent = '';
+  $('updGetBtn').classList.add('hidden');
+  fetch(VERSION_JSON_URL, { cache: 'no-store' })
+    .then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(j){
+      var remote = (j && j.version) ? String(j.version) : '';
+      if (!remote) throw new Error('no version field');
+      if (cmpVer(remote, APP_VERSION) > 0) {
+        out.textContent = t('update_available') + ' ' + remote;
+        $('updGetBtn').classList.remove('hidden');
+      } else {
+        out.textContent = t('up_to_date') + ' (' + APP_VERSION + ')';
+      }
+    })
+    .catch(function(){
+      out.textContent = t('update_check_failed');
+    })
+    .finally(function(){
+      btn.disabled = false;
+      btn.textContent = t('check_updates');
+    });
+}
+function openRelease(){
+  window.open(RELEASES_URL, '_blank', 'noopener');
+}
+
+/* ---------------- تبويب المتصفح ---------------- */
 var SITES = [
   { name: 'YouTube', url: 'https://www.youtube.com' },
   { name: 'TikTok', url: 'https://www.tiktok.com' },
@@ -533,7 +855,7 @@ $('addrInput').addEventListener('keydown', function(e){
   if (e.key === 'Enter') goAddress();
 });
 function downloadCurrent(){
-  if (!browserCurrentUrl) { toast('افتح موقعًا أو فيديو أولًا', true); return; }
+  if (!browserCurrentUrl) { toast(t('toast_open_first'), true); return; }
   $('linkInput').value = browserCurrentUrl;
   showTab('download');
   fetchInfo();
@@ -550,9 +872,20 @@ function downloadCurrent(){
   });
 })();
 
-/* ---------------- init ---------------- */
+/* ---------------- التهيئة ---------------- */
 (function init(){
-  try { $('serverInput').value = localStorage.getItem('westube_server') || ''; } catch(e){}
+  var savedLang = 'ar', savedTheme = 'dark';
+  try {
+    savedLang = localStorage.getItem('westube_lang') || 'ar';
+    savedTheme = localStorage.getItem('westube_theme') || 'dark';
+    $('serverInput').value = localStorage.getItem('westube_server') || '';
+  } catch(e){}
+  $('verChip').textContent = 'V' + APP_VERSION;
+  $('footVer').textContent = 'V' + APP_VERSION;
+  $('appVerVal').textContent = APP_VERSION;
+  $('footVerVal').textContent = 'V' + APP_VERSION;
+  applyTheme(savedTheme);
+  applyLang(savedLang);
 })();
 </script>
 </body>
